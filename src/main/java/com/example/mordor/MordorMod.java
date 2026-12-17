@@ -1,0 +1,28 @@
+package com.example.mordor;
+
+import com.mojang.logging.LogUtils;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.slf4j.Logger;
+
+@Mod(MordorMod.MOD_ID)
+public class MordorMod {
+    public static final String MOD_ID = "mordor";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public MordorMod(IEventBus modEventBus) {
+        LOGGER.info("Initializing {} mod for NeoForge 1.21.1", MOD_ID);
+        modEventBus.addListener(this::commonSetup);
+    }
+
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            // Когда добавишь зависимость TerraBlender в build.gradle, раскомментируй строки ниже:
+            // Regions.register(new MordorRegion(
+            //         ResourceLocation.fromNamespaceAndPath(MOD_ID, "overworld_region"),
+            //         6
+            // ));
+        });
+    }
+}
